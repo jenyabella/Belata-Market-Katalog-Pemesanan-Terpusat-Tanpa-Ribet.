@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belata Market — Sentra Bahan Baku & Katalog Market Day</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display untuk aksen judul -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#1B4332',
+                        sage: '#2D6A4F',
+                        sageLight: '#40916C',
+                        mintSoft: '#E9F2EC',
+                        cream: '#FDFBF7',
+                        creamDark: '#F4EFE6',
+                        gold: '#D4A373',
+                        goldDark: '#BC8A5F',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Variabel CSS Terpadu untuk Seluruh Komponen */
+        :root {
+            --color-forest: #1B4332;
+            --color-sage: #2D6A4F;
+            --color-sage-light: #40916C;
+            --color-cream: #FDFBF7;
+            --color-cream-dark: #F4EFE6;
+            --color-gold: #D4A373;
+            --color-gold-dark: #BC8A5F;
+            --shadow-soft: 0 10px 30px -10px rgba(27, 67, 50, 0.12);
+            --shadow-card: 0 4px 20px rgba(27, 67, 50, 0.06);
+        }
+
+        body {
+            background-color: var(--color-cream);
+            color: #1F2923;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-header {
+            background: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(27, 67, 50, 0.08);
+        }
+
+        .btn-primary {
+            background-color: var(--color-forest);
+            color: var(--color-cream);
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: var(--color-sage);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(27, 67, 50, 0.2);
+        }
+
+        .btn-gold {
+            background-color: var(--color-gold);
+            color: #1B4332;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn-gold:hover {
+            background-color: var(--color-gold-dark);
+            color: #FDFBF7;
+            transform: translateY(-1px);
+        }
+
+        .card-belata {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(27, 67, 50, 0.08);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-belata:hover {
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        .nav-link.active {
+            color: var(--color-forest);
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            background-color: var(--color-gold);
+            border-radius: 999px;
+        }
+
+        /* Animasi halus perpindahan halaman */
+        .view-section {
+            animation: fadeIn 0.35s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-cream-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--color-sage-light); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-forest); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== MODAL LOGIN (WAJIB EMAIL & NO WA + 3 PERAN) ==================== -->
+    <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-forest/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-gold/30 my-auto">
+            <!-- Header Login -->
+            <div class="bg-forest px-6 py-6 text-cream text-center relative">
+                <button id="closeLoginBtn" onclick="closeLoginModal()" class="hidden absolute top-4 right-4 text-cream/70 hover:text-cream p-2 rounded-full">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="w-14 h-14 bg-gold/20 border border-gold rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-leaf text-gold text-2xl"></i>
+                </div>
+                <h2 class="font-serif text-2xl font-bold tracking-wide">Belata Market</h2>
+                <p class="text-cream/80 text-xs mt-1">Sentra Bahan Baku & Katalog Market Day • Univ. Baturaja</p>
+            </div>
+
+            <!-- Form Login -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-forest uppercase tracking-wider mb-2">Pilih Peran Pengguna</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="role" value="pembeli" checked class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-creamDark bg-white text-center peer-checked:border-forest peer-checked:bg-mintSoft transition">
+                                <i class="fa-solid fa-bag-shopping text-sage text-lg mb-1"></i>
+                                <div class="text-xs font-semibold text-forest">Pembeli</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="role" value="pemasok" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-creamDark bg-white text-center peer-checked:border-forest peer-checked:bg-mintSoft transition">
+                                <i class="fa-solid fa-truck-field text-sage text-lg mb-1"></i>
+                                <div class="text-xs font-semibold text-forest">Pemasok</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="role" value="admin" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-creamDark bg-white text-center peer-checked:border-forest peer-checked:bg-mintSoft transition">
+                                <i class="fa-solid fa-user-shield text-sage text-lg mb-1"></i>
+                                <div class="text-xs font-semibold text-forest">Admin</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="loginName" class="block text-sm font-medium text-forest mb-1">Nama Lengkap / Nama Usaha</label>
+                    <input type="text" id="loginName" required placeholder="Contoh: Rifky Jonata / Berkah Daging"
+                        class="w-full px-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                </div>
+
+                <div>
+                    <label for="loginEmail" class="block text-sm font-medium text-forest mb-1">Alamat Email <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <i class="fa-regular fa-envelope absolute left-3.5 top-3 text-sage/70"></i>
+                        <input type="email" id="loginEmail" required placeholder="nama@email.com"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="loginWa" class="block text-sm font-medium text-forest mb-1">Nomor WhatsApp <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <i class="fa-brands fa-whatsapp absolute left-3.5 top-3 text-sage/70 text-base"></i>
+                        <input type="tel" id="loginWa" required placeholder="081234567890"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-1">Gunakan awalan 08 atau 62 (minimal 9 digit angka).</p>
+                </div>
+
+                <div id="loginError" class="hidden text-xs bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-xl"></div>
+
+                <button type="submit" class="w-full btn-primary py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-md">
+                    <span>Masuk ke Aplikasi</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER & NAVIGASI UTAMA ==================== -->
+    <header class="glass-header sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <button onclick="switchView('beranda')" class="flex items-center gap-3 text-left group">
+                    <div class="w-10 h-10 bg-forest rounded-xl flex items-center justify-center text-gold shadow-sm group-hover:scale-105 transition">
+                        <i class="fa-solid fa-leaf text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-serif font-bold text-lg sm:text-xl text-forest leading-tight">Belata Market</div>
+                        <div class="text-[10px] sm:text-xs text-sage font-medium tracking-wide">Sentra Bahan Baku & Market Day</div>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-600">
+                    <button onclick="switchView('beranda')" data-nav="beranda" class="nav-link active py-1">Beranda</button>
+                    <button onclick="switchView('katalog')" data-nav="katalog" class="nav-link py-1">Katalog Bahan</button>
+                    <button onclick="switchView('pemasok')" data-nav="pemasok" class="nav-link py-1">Daftar Pemasok</button>
+                    <button onclick="switchView('pemesanan')" data-nav="pemesanan" class="nav-link py-1">Pemesanan</button>
+                    <button onclick="switchView('dashboard')" data-nav="dashboard" id="navDashboardBtn" class="nav-link py-1 hidden">Dashboard Pemasok</button>
+                </nav>
+
+                <!-- User Info & Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div id="userBadge" class="hidden sm:flex items-center gap-2 bg-creamDark px-3 py-1.5 rounded-full border border-forest/10">
+                        <span id="userRoleTag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-forest text-cream">Pembeli</span>
+                        <span id="userNameDisplay" class="text-xs font-semibold text-forest max-w-[110px] truncate">Pengguna</span>
+                    </div>
+                    <button onclick="openLoginModal(true)" title="Ganti Peran / Login"
+                        class="text-xs font-semibold px-3 py-2 rounded-xl bg-mintSoft text-forest hover:bg-sage hover:text-cream transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-repeat"></i>
+                        <span class="hidden sm:inline">Ganti Peran</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-forest hover:bg-creamDark">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-cream border-t border-forest/10 px-4 py-3 space-y-1 shadow-lg">
+            <button onclick="switchView('beranda'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-forest hover:bg-mintSoft">1. Beranda & Profil Startup</button>
+            <button onclick="switchView('katalog'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-forest hover:bg-mintSoft">2. Katalog Bahan Baku</button>
+            <button onclick="switchView('pemasok'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-forest hover:bg-mintSoft">3. Daftar Pemasok</button>
+            <button onclick="switchView('pemesanan'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-forest hover:bg-mintSoft">4. Halaman Pemesanan</button>
+            <button onclick="switchView('dashboard'); toggleMobileMenu()" id="mobileDashboardBtn" class="hidden w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-forest hover:bg-mintSoft">5. Dashboard Pemasok</button>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA (MULTI-VIEW SPA) ==================== -->
+    <main class="flex-grow">
+
+        <!-- 1. HALAMAN BERANDA & PROFIL STARTUP -->
+        <section id="view-beranda" class="view-section">
+            <!-- Hero Section -->
+            <div class="bg-forest text-cream relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#D4A373 1px, transparent 1px); background-size: 24px 24px;"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageLight/40 border border-gold/40 text-gold text-xs font-semibold tracking-wide">
+                            <i class="fa-solid fa-sparkles"></i> Solusi Digital Market Day • Universitas Baturaja
+                        </span>
+                        <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+                            Belata Market:<br>
+                            <span class="text-gold">Katalog & Pemesanan</span> Terpusat Tanpa Ribet.
+                        </h1>
+                        <p class="text-cream/85 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            Menjawab permasalahan tersebarnya informasi produk, harga, dan stok di berbagai kanal komunikasi. Satu platform terpadu untuk menghubungkan mahasiswa pembeli, tim pengelola Belata, dan mitra pemasok bahan baku berkualitas.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchView('katalog')" class="btn-gold px-6 py-3 rounded-xl text-sm flex items-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-store"></i> Lihat Katalog Bahan
+                            </button>
+                            <button onclick="switchView('pemesanan')" class="px-6 py-3 rounded-xl text-sm font-semibold border border-cream/30 hover:bg-cream/10 transition flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> Pesan Sekarang
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-cream/15 relative">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/2D6A4F/FDFBF7?text=Belata+Market+Fresh+Ingredients'"
+                                 alt="Bahan baku segar Belata Market" class="w-full h-72 sm:h-80 object-cover">
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest/95 via-forest/60 to-transparent p-5">
+                                <div class="text-gold text-xs font-semibold uppercase tracking-wider">Terhubung Langsung</div>
+                                <div class="text-cream font-bold text-base">Bahan Baku Segar & Stan Market Day</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alur Kerja Platform -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-sage font-semibold text-xs uppercase tracking-widest">Alur Kerja Platform</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">Dari Data Bahan Hingga Siap Diambil</h2>
+                    <p class="text-gray-600 text-sm mt-2">Sistem terstruktur agar pembeli mudah memesan dan tim pengelola dapat memantau stok secara akurat.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="card-belata rounded-2xl p-5 text-center">
+                        <div class="w-11 h-11 rounded-full bg-mintSoft text-forest font-bold flex items-center justify-center mx-auto mb-3 border border-sage/20">1</div>
+                        <i class="fa-solid fa-database text-sage text-xl mb-2"></i>
+                        <h3 class="font-bold text-forest text-sm">Input Data</h3>
+                        <p class="text-xs text-gray-500 mt-1">Admin & pemasok mengelola menu, harga, foto, dan stok.</p>
+                    </div>
+                    <div class="card-belata rounded-2xl p-5 text-center">
+                        <div class="w-11 h-11 rounded-full bg-mintSoft text-forest font-bold flex items-center justify-center mx-auto mb-3 border border-sage/20">2</div>
+                        <i class="fa-solid fa-book-open text-sage text-xl mb-2"></i>
+                        <h3 class="font-bold text-forest text-sm">Katalog Terpusat</h3>
+                        <p class="text-xs text-gray-500 mt-1">Pembeli melihat informasi produk & harga dalam satu halaman.</p>
+                    </div>
+                    <div class="card-belata rounded-2xl p-5 text-center">
+                        <div class="w-11 h-11 rounded-full bg-mintSoft text-forest font-bold flex items-center justify-center mx-auto mb-3 border border-sage/20">3</div>
+                        <i class="fa-solid fa-clipboard-list text-sage text-xl mb-2"></i>
+                        <h3 class="font-bold text-forest text-sm">Form Pesanan</h3>
+                        <p class="text-xs text-gray-500 mt-1">Pembeli memilih bahan & jumlah dengan validasi stok otomatis.</p>
+                    </div>
+                    <div class="card-belata rounded-2xl p-5 text-center">
+                        <div class="w-11 h-11 rounded-full bg-mintSoft text-forest font-bold flex items-center justify-center mx-auto mb-3 border border-sage/20">4</div>
+                        <i class="fa-solid fa-circle-check text-sage text-xl mb-2"></i>
+                        <h3 class="font-bold text-forest text-sm">Cek Admin</h3>
+                        <p class="text-xs text-gray-500 mt-1">Tim memverifikasi pesanan dan memperbarui status persiapan.</p>
+                    </div>
+                    <div class="card-belata rounded-2xl p-5 text-center">
+                        <div class="w-11 h-11 rounded-full bg-gold/30 text-forest font-bold flex items-center justify-center mx-auto mb-3 border border-gold">5</div>
+                        <i class="fa-solid fa-shop text-forest text-xl mb-2"></i>
+                        <h3 class="font-bold text-forest text-sm">Ambil di Stan</h3>
+                        <p class="text-xs text-gray-500 mt-1">Pesanan siap diambil & dibayar langsung di stan Market Day.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profil Startup & Tim Belata -->
+            <div class="bg-creamDark/70 border-y border-forest/10 py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="text-sage font-semibold text-xs uppercase tracking-widest">Profil Startup</span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Tim Belata — Universitas Baturaja</h2>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Digagas dalam ajang <strong>Digdaya X Hackathon 2026</strong>, Belata Market berawal dari pemetaan Business Model Canvas (BMC) usaha mahasiswa. Kami mengintegrasikan promosi media sosial (TikTok, WhatsApp, Instagram) ke satu katalog web responsif agar operasional Market Day jauh lebih rapi dan transparan.
+                            </p>
+                            <div class="flex items-center gap-4 pt-2 text-xs text-forest font-medium">
+                                <span><i class="fa-solid fa-location-dot text-gold mr-1"></i> Baturaja, Sumatera Selatan</span>
+                                <span><i class="fa-solid fa-envelope text-gold mr-1"></i> rifkyjonata98@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+                            <div class="card-belata rounded-2xl p-5 text-center">
+                                <div class="w-16 h-16 rounded-full bg-forest text-gold flex items-center justify-center text-xl font-bold mx-auto mb-3">RJ</div>
+                                <h3 class="font-bold text-forest text-sm">Rifky Jonata</h3>
+                                <p class="text-xs text-sage font-medium mt-0.5">Ketua Tim</p>
+                                <p class="text-[11px] text-gray-500 mt-2">Pengembangan Sistem & Koordinasi</p>
+                            </div>
+                            <div class="card-belata rounded-2xl p-5 text-center">
+                                <div class="w-16 h-16 rounded-full bg-sage text-cream flex items-center justify-center text-xl font-bold mx-auto mb-3">JA</div>
+                                <h3 class="font-bold text-forest text-sm">Jeny Abella</h3>
+                                <p class="text-xs text-sage font-medium mt-0.5">Anggota Tim</p>
+                                <p class="text-[11px] text-gray-500 mt-2">Operasional & Kemitraan Pemasok</p>
+                            </div>
+                            <div class="card-belata rounded-2xl p-5 text-center">
+                                <div class="w-16 h-16 rounded-full bg-gold text-forest flex items-center justify-center text-xl font-bold mx-auto mb-3">AZ</div>
+                                <h3 class="font-bold text-forest text-sm">Aulia Zahwa R.</h3>
+                                <p class="text-xs text-sage font-medium mt-0.5">Anggota Tim</p>
+                                <p class="text-[11px] text-gray-500 mt-2">Pemasaran & Pelayanan Pelanggan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN KATALOG BAHAN BAKU -->
+        <section id="view-katalog" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-sage font-semibold text-xs uppercase tracking-widest">Sentra Bahan Baku</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">Katalog Bahan Baku & Produk</h2>
+                    <p class="text-gray-600 text-sm mt-1">Klik produk untuk melihat detail kualitas, harga satuan, dan pemesanan langsung.</p>
+                </div>
+                <button id="btnAddProductCatalog" onclick="openProductModal()" class="hidden btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold items-center gap-2 self-start md:self-auto shadow-md">
+                    <i class="fa-solid fa-plus"></i> Tambah Bahan Baku
+                </button>
+            </div>
+
+            <!-- Filter & Pencarian -->
+            <div class="card-belata rounded-2xl p-4 mb-8 flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-sage/70"></i>
+                    <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="Cari daging, ayam, tepung, es..."
+                        class="w-full pl-10 pr-4 py-2 rounded-xl border border-forest/15 bg-cream focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                </div>
+                <div class="flex flex-wrap gap-2 w-full sm:w-auto" id="categoryFilters">
+                    <button onclick="setCategory('Semua')" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest text-cream">Semua</button>
+                    <button onclick="setCategory('Daging & Protein')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-creamDark text-forest hover:bg-mintSoft">Daging & Protein</button>
+                    <button onclick="setCategory('Bahan Pokok')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-creamDark text-forest hover:bg-mintSoft">Bahan Pokok</button>
+                    <button onclick="setCategory('Sayuran Segar')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-creamDark text-forest hover:bg-mintSoft">Sayuran Segar</button>
+                    <button onclick="setCategory('Es & Kemasan')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-creamDark text-forest hover:bg-mintSoft">Es & Kemasan</button>
+                </div>
+            </div>
+
+            <!-- Grid Produk -->
+            <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. HALAMAN DAFTAR PEMASOK -->
+        <section id="view-pemasok" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-sage font-semibold text-xs uppercase tracking-widest">Mitra Key Partners</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">Daftar Pemasok Bahan Baku</h2>
+                    <p class="text-gray-600 text-sm mt-1">Pemasok terpercaya pendukung operasional Market Day kelompok Belata.</p>
+                </div>
+                <button id="btnAddSupplier" onclick="openSupplierModal()" class="hidden btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold items-center gap-2 self-start md:self-auto shadow-md">
+                    <i class="fa-solid fa-plus"></i> Tambah Pemasok
+                </button>
+            </div>
+
+            <div id="supplierGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN PEMESANAN -->
+        <section id="view-pemesanan" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="mb-8">
+                <span class="text-sage font-semibold text-xs uppercase tracking-widest">Layanan Terpusat</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">Halaman Pemesanan & Riwayat</h2>
+                <p class="text-gray-600 text-sm mt-1">Pesan bahan baku atau produk dengan validasi stok otomatis dan pantau statusnya di sini.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Formulir Pemesanan -->
+                <div class="lg:col-span-5">
+                    <div class="card-belata rounded-3xl p-6 sticky top-24">
+                        <h3 class="font-serif text-xl font-bold text-forest mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-cart-shopping text-gold"></i> Formulir Pesanan Baru
+                        </h3>
+                        <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-forest uppercase mb-1">Pilih Produk / Bahan Baku</label>
+                                <select id="orderProduct" onchange="updateOrderPreview()" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-cream focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                                </select>
+                            </div>
+                            <div id="orderProductInfo" class="bg-mintSoft rounded-xl p-3 text-xs text-forest flex justify-between items-center">
+                                <span>Harga: <strong id="orderUnitPrice">Rp 0</strong></span>
+                                <span>Sisa Stok: <strong id="orderStockAvail">0</strong></span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Jumlah</label>
+                                    <input type="number" id="orderQty" min="1" value="1" oninput="updateOrderPreview()" required
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-cream focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Total Estimasi</label>
+                                    <div id="orderTotalPrice" class="w-full px-3.5 py-2.5 rounded-xl bg-creamDark font-bold text-forest text-sm">Rp 0</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-forest uppercase mb-1">Nama Pemesan</label>
+                                <input type="text" id="orderCustomerName" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-cream focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Email</label>
+                                    <input type="email" id="orderEmail" required
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-cream focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-forest uppercase mb-1">No. WhatsApp</label>
+                                    <input type="tel" id="orderWa" required
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-cream focus:outline-none focus:ring-2 focus:ring-sage text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-forest uppercase mb-1">Catatan Tambahan (Opsional)</label>
+                                <textarea id="orderNotes" rows="2" placeholder="Contoh: Diambil jam 10 pagi di stan Market Day..."
+                                    class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-cream focus:outline-none focus:ring-2 focus:ring-sage text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-md">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Permintaan Pesanan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Riwayat & Daftar Pesanan -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serif text-xl font-bold text-forest">Daftar & Status Pesanan</h3>
+                        <span id="orderCountBadge" class="text-xs font-semibold bg-creamDark text-forest px-3 py-1 rounded-full">0 Pesanan</span>
+                    </div>
+                    <div id="orderListContainer" class="space-y-4">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HALAMAN DASHBOARD PEMASOK / ADMIN -->
+        <section id="view-dashboard" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-sage font-semibold text-xs uppercase tracking-widest" id="dashRoleSubtitle">Panel Pengelolaan</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">Dashboard Pemasok & Produk</h2>
+                    <p class="text-gray-600 text-sm mt-1">Kelola katalog bahan baku, unggah foto produk terbaru, dan konfirmasi pesanan masuk.</p>
+                </div>
+                <button onclick="openProductModal()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 self-start md:self-auto shadow-md">
+                    <i class="fa-solid fa-camera"></i> Tambah Produk & Foto
+                </button>
+            </div>
+
+            <!-- Statistik Ringkas -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+                <div class="card-belata rounded-2xl p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-mintSoft text-forest flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 font-medium">Total Produk Dipasok</div>
+                        <div id="statTotalProducts" class="text-2xl font-bold text-forest">0</div>
+                    </div>
+                </div>
+                <div class="card-belata rounded-2xl p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold/25 text-forest flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-inbox"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 font-medium">Total Pesanan Masuk</div>
+                        <div id="statTotalOrders" class="text-2xl font-bold text-forest">0</div>
+                    </div>
+                </div>
+                <div class="card-belata rounded-2xl p-5 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 font-medium">Stok Menipis (&le; 10)</div>
+                        <div id="statLowStock" class="text-2xl font-bold text-red-600">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Pengelolaan Produk -->
+            <div class="card-belata rounded-3xl overflow-hidden mb-8">
+                <div class="px-6 py-4 bg-creamDark/60 border-b border-forest/10 flex items-center justify-between">
+                    <h3 class="font-bold text-forest">Daftar Bahan Baku Anda</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-cream text-xs uppercase text-forest/70 border-b border-forest/10">
+                            <tr>
+                                <th class="px-6 py-3">Produk</th>
+                                <th class="px-6 py-3">Kategori</th>
+                                <th class="px-6 py-3">Harga</th>
+                                <th class="px-6 py-3">Stok</th>
+                                <th class="px-6 py-3 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardProductTable" class="divide-y divide-forest/5">
+                            <!-- Diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tabel Pesanan Masuk -->
+            <div class="card-belata rounded-3xl overflow-hidden">
+                <div class="px-6 py-4 bg-creamDark/60 border-b border-forest/10">
+                    <h3 class="font-bold text-forest">Konfirmasi Pesanan Masuk</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-cream text-xs uppercase text-forest/70 border-b border-forest/10">
+                            <tr>
+                                <th class="px-6 py-3">No. Ref</th>
+                                <th class="px-6 py-3">Pemesan & Kontak</th>
+                                <th class="px-6 py-3">Produk & Jumlah</th>
+                                <th class="px-6 py-3">Status</th>
+                                <th class="px-6 py-3 text-right">Ubah Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardOrderTable" class="divide-y divide-forest/5">
+                            <!-- Diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL DETAIL PRODUK & HARGA ==================== -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-forest/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-gold/30 my-auto">
+            <div class="relative">
+                <img id="detailImg" src="" alt="Detail produk" class="w-full h-64 sm:h-72 object-cover bg-creamDark">
+                <button onclick="closeModal('detailModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-forest/80 text-cream hover:bg-forest flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="detailCategory" class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-forest/90 text-gold text-xs font-semibold">Kategori</span>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div>
+                        <h3 id="detailName" class="font-serif text-2xl font-bold text-forest">Nama Produk</h3>
+                        <p id="detailSupplier" class="text-xs text-sage font-medium mt-0.5"><i class="fa-solid fa-store mr-1"></i> Pemasok</p>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <div id="detailPrice" class="text-2xl font-bold text-forest">Rp 0</div>
+                        <div id="detailStock" class="text-xs font-semibold text-sage">Stok tersedia</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-forest/10">
+                    <div class="text-xs font-bold uppercase text-forest/70 mb-1">Keterangan & Kualitas Bahan</div>
+                    <p id="detailDesc" class="text-sm text-gray-600 leading-relaxed"></p>
+                </div>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button id="detailOrderBtn" class="flex-1 btn-primary py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i> Pesan Sekarang
+                    </button>
+                    <button onclick="closeModal('detailModal')" class="px-5 py-3 rounded-xl font-semibold text-sm bg-creamDark text-forest hover:bg-mintSoft">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TAMBAH / EDIT PRODUK (+ UPLOAD FOTO) ==================== -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-forest/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-gold/30 my-auto">
+            <div class="bg-forest px-6 py-4 text-cream flex items-center justify-between">
+                <h3 id="productModalTitle" class="font-serif text-lg font-bold">Tambah Bahan Baku</h3>
+                <button onclick="closeModal('productModal')" class="text-cream/80 hover:text-cream"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)" class="p-6 space-y-4">
+                <input type="hidden" id="prodId">
+                
+                <!-- Preview & Upload Foto -->
+                <div class="flex flex-col sm:flex-row gap-4 items-center bg-white p-3 rounded-2xl border border-forest/10">
+                    <img id="prodImgPreview" src="https://placehold.co/200x150/2D6A4F/FDFBF7?text=Preview+Foto" alt="Preview"
+                        class="w-28 h-24 rounded-xl object-cover bg-creamDark border border-forest/10 shrink-0">
+                    <div class="flex-1 w-full space-y-2">
+                        <label class="block text-xs font-semibold text-forest uppercase">Upload Foto dari Perangkat</label>
+                        <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageUpload(event)"
+                            class="w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mintSoft file:text-forest hover:file:bg-sage hover:file:text-cream cursor-pointer">
+                        <input type="url" id="prodImageUrl" oninput="previewImageUrl(this.value)" placeholder="Atau tempel URL gambar (https://...)"
+                            class="w-full px-3 py-1.5 rounded-lg border border-forest/20 text-xs focus:outline-none focus:ring-2 focus:ring-sage">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-forest uppercase mb-1">Nama Produk / Bahan</label>
+                        <input type="text" id="prodName" required placeholder="Contoh: Daging Sapi Segar"
+                            class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-forest uppercase mb-1">Kategori</label>
+                        <select id="prodCategory" required class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                            <option value="Daging & Protein">Daging & Protein</option>
+                            <option value="Bahan Pokok">Bahan Pokok</option>
+                            <option value="Sayuran Segar">Sayuran Segar</option>
+                            <option value="Es & Kemasan">Es & Kemasan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-forest uppercase mb-1">Harga (Rp)</label>
+                        <input type="number" id="prodPrice" min="0" required placeholder="65000"
+                            class="w-full px-3 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-forest uppercase mb-1">Stok</label>
+                        <input type="number" id="prodStock" min="0" required placeholder="20"
+                            class="w-full px-3 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-forest uppercase mb-1">Satuan</label>
+                        <input type="text" id="prodUnit" required placeholder="kg / pak / pcs"
+                            class="w-full px-3 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Nama Pemasok</label>
+                    <input type="text" id="prodSupplier" required placeholder="Contoh: Berkah Daging Baturaja"
+                        class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Keterangan Jelas Produk</label>
+                    <textarea id="prodDesc" rows="2" required placeholder="Jelaskan kualitas, kesegaran, dan kegunaan bahan baku..."
+                        class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 btn-primary py-2.5 rounded-xl font-semibold text-sm">Simpan Produk</button>
+                    <button type="button" onclick="closeModal('productModal')" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-creamDark text-forest">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TAMBAH / EDIT PEMASOK ==================== -->
+    <div id="supplierModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-forest/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-gold/30 my-auto">
+            <div class="bg-forest px-6 py-4 text-cream flex items-center justify-between">
+                <h3 id="supplierModalTitle" class="font-serif text-lg font-bold">Tambah Mitra Pemasok</h3>
+                <button onclick="closeModal('supplierModal')" class="text-cream/80 hover:text-cream"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="supplierForm" onsubmit="saveSupplier(event)" class="p-6 space-y-4">
+                <input type="hidden" id="supId">
+                <div>
+                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Nama Pemasok</label>
+                    <input type="text" id="supName" required placeholder="Contoh: Tani Makmur OKU"
+                        class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Jenis Bahan yang Dipasok</label>
+                    <input type="text" id="supType" required placeholder="Contoh: Sayuran segar & bumbu dapur"
+                        class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Nomor WhatsApp</label>
+                    <input type="tel" id="supWa" required placeholder="081234567890"
+                        class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-forest uppercase mb-1">Lokasi / Alamat</label>
+                    <input type="text" id="supAddress" required placeholder="Contoh: Pasar Baru Baturaja"
+                        class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 btn-primary py-2.5 rounded-xl font-semibold text-sm">Simpan Pemasok</button>
+                    <button type="button" onclick="closeModal('supplierModal')" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-creamDark text-forest">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-forest text-cream px-5 py-3 rounded-2xl shadow-xl border border-gold/40 flex items-center gap-3 text-sm font-medium">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-gold"></i>
+            <span id="toastMsg">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-forest text-cream/80 mt-auto border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-leaf text-gold text-base"></i>
+                <span><strong class="text-cream">Belata Market</strong> — Sentra Bahan Baku & Katalog Market Day</span>
+            </div>
+            <div>Tim Belata • Universitas Baturaja • Digdaya X Hackathon 2026</div>
+        </div>
+    </footer>
+
+    <!-- ==================== LOGIKA JAVASCRIPT ==================== -->
+    <script>
+        // Data Awal Realistis (Jika localStorage masih kosong)
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'p1',
+                name: 'Daging Sapi Segar (Has Dalam)',
+                category: 'Daging & Protein',
+                price: 135000,
+                stock: 18,
+                unit: 'kg',
+                supplier: 'Berkah Daging Baturaja',
+                image: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80',
+                desc: 'Daging sapi potong segar pilihan, warna merah cerah, serat halus, dan higienis. Sangat cocok untuk olahan bakso, rendang, atau menu isian daging Market Day.'
+            },
+            {
+                id: 'p2',
+                name: 'Fillet Dada Ayam Tanpa Tulang',
+                category: 'Daging & Protein',
+                price: 54000,
+                stock: 25,
+                unit: 'kg',
+                supplier: 'Berkah Daging Baturaja',
+                image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=800&q=80',
+                desc: 'Dada ayam fillet bersih tanpa kulit dan tulang, dipotong segar setiap pagi. Ideal untuk menu ayam krispi, katsu, rice bowl, atau sate taichan.'
+            },
+            {
+                id: 'p3',
+                name: 'Tepung Terigu Protein Sedang',
+                category: 'Bahan Pokok',
+                price: 14000,
+                stock: 40,
+                unit: 'kg',
+                supplier: 'Toko Bahan Kue Lestari',
+                image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+                desc: 'Tepung terigu serbaguna berkualitas tinggi dengan tekstur halus dan kering. Cocok untuk aneka gorengan, kue basah, roti, dan camilan kekinian.'
+            },
+            {
+                id: 'p4',
+                name: 'Sayuran Segar Paket Campur',
+                category: 'Sayuran Segar',
+                price: 22000,
+                stock: 8,
+                unit: 'paket',
+                supplier: 'Tani Makmur OKU',
+                image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+                desc: 'Paket lengkap selada keriting, tomat merah, timun segar, dan wortel lokal langsung dari petani. Segar, renyah, dan bebas layu.'
+            },
+            {
+                id: 'p5',
+                name: 'Es Batu Kristal Higienis',
+                category: 'Es & Kemasan',
+                price: 10000,
+                stock: 50,
+                unit: 'bal (5kg)',
+                supplier: 'Es Kristal Baturaja',
+                image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80',
+                desc: 'Es batu kristal bening dari air matang terfilter, bentuk tabung tidak mudah mencair. Cocok untuk aneka es teh, kopi susu, dan minuman segar.'
+            },
+            {
+                id: 'p6',
+                name: 'Kemasan Kotak Food Grade',
+                category: 'Es & Kemasan',
+                price: 35000,
+                stock: 9,
+                unit: 'pak (50 pcs)',
+                supplier: 'UMKM Kemas OKU',
+                image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80',
+                desc: 'Paper lunch box ramah lingkungan dengan lapisan anti minyak dan anti bocor. Praktis dan rapi untuk penyajian makanan di stan Market Day.'
+            }
+        ];
+
+        const DEFAULT_SUPPLIERS = [
+            { id: 's1', name: 'Berkah Daging Baturaja', type: 'Daging Sapi, Ayam Fillet & Protein', wa: '081271001122', address: 'Pasar Atas Baturaja, OKU', active: true },
+            { id: 's2', name: 'Tani Makmur OKU', type: 'Sayuran Segar & Bumbu Dapur', wa: '085267889900', address: 'Jl. A. Yani Km 4, Baturaja', active: true },
+            { id: 's3', name: 'Toko Bahan Kue Lestari', type: 'Tepung, Gula, Mentega & Bahan Pokok', wa: '081916848978', address: 'Pasar Baru Baturaja', active: true },
+            { id: 's4', name: 'Es Kristal & Kemas OKU', type: 'Es Batu Kristal & Kemasan Food Grade', wa: '082188997766', address: 'Sukajadi, Ogan Komering Ulu', active: true }
+        ];
+
+        const DEFAULT_ORDERS = [
+            {
+                ref: 'BLT-2026-001',
+                productId: 'p2',
+                productName: 'Fillet Dada Ayam Tanpa Tulang',
+                qty: 2,
+                unitPrice: 54000,
+                total: 108000,
+                customerName: 'Aulia Zahwa R.',
+                email: 'aulia.zahwa@unbara.ac.id',
+                wa: '081234567899',
+                notes: 'Untuk stok menu rice bowl pagi',
+                status: 'Diproses',
+                date: '30 Des 2026, 09:15'
+            }
+        ];
+
+        // State Aplikasi
+        let currentUser = JSON.parse(localStorage.getItem('belata_user')) || null;
+        let products = JSON.parse(localStorage.getItem('belata_products')) || DEFAULT_PRODUCTS;
+        let suppliers = JSON.parse(localStorage.getItem('belata_suppliers')) || DEFAULT_SUPPLIERS;
+        let orders = JSON.parse(localStorage.getItem('belata_orders')) || DEFAULT_ORDERS;
+        let selectedCategory = 'Semua';
+        let uploadedImageBase64 = '';
+
+        // Simpan ke localStorage
+        function persistData() {
+            localStorage.setItem('belata_products', JSON.stringify(products));
+            localStorage.setItem('belata_suppliers', JSON.stringify(suppliers));
+            localStorage.setItem('belata_orders', JSON.stringify(orders));
+        }
+
+        // Format Rupiah
+        function formatRp(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        // Toast Notifikasi
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastMsg').textContent = message;
+            icon.className = isError ? 'fa-solid fa-circle-exclamation text-red-400' : 'fa-solid fa-circle-check text-gold';
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.remove('translate-y-4', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        // ==================== LOGIN & MANAJEMEN PERAN ====================
+        function openLoginModal(canClose = false) {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('closeLoginBtn').classList.toggle('hidden', !canClose);
+            if (currentUser) {
+                document.getElementById('loginName').value = currentUser.name;
+                document.getElementById('loginEmail').value = currentUser.email;
+                document.getElementById('loginWa').value = currentUser.wa;
+                const radio = document.querySelector(`input[name="role"][value="${currentUser.role}"]`);
+                if (radio) radio.checked = true;
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const name = document.getElementById('loginName').value.trim();
+            const email = document.getElementById('loginEmail').value.trim();
+            const wa = document.getElementById('loginWa').value.trim().replace(/[^0-9]/g, '');
+            const errBox = document.getElementById('loginError');
+
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const waValid = wa.length >= 9 && wa.length <= 15;
+
+            if (!emailValid) {
+                errBox.textContent = 'Format email tidak valid. Contoh: nama@email.com';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (!waValid) {
+                errBox.textContent = 'Nomor WhatsApp harus berupa 9–15 digit angka yang valid.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            currentUser = { role, name, email, wa };
+            localStorage.setItem('belata_user', JSON.stringify(currentUser));
+            applyUserRoleUI();
+            closeLoginModal();
+            showToast(`Berhasil masuk sebagai ${role.toUpperCase()} (${name})`);
+            
+            // Isi otomatis formulir pemesanan
+            document.getElementById('orderCustomerName').value = name;
+            document.getElementById('orderEmail').value = email;
+            document.getElementById('orderWa').value = wa;
+        }
+
+        function applyUserRoleUI() {
+            if (!currentUser) return;
+            const badge = document.getElementById('userBadge');
+            const roleTag = document.getElementById('userRoleTag');
+            const nameDisplay = document.getElementById('userNameDisplay');
+            const navDash = document.getElementById('navDashboardBtn');
+            const mobDash = document.getElementById('mobileDashboardBtn');
+            const btnAddCat = document.getElementById('btnAddProductCatalog');
+            const btnAddSup = document.getElementById('btnAddSupplier');
+
+            badge.classList.remove('hidden');
+            nameDisplay.textContent = currentUser.name;
+            roleTag.textContent = currentUser.role.toUpperCase();
+
+            const isStaff = currentUser.role === 'pemasok' || currentUser.role === 'admin';
+            const isAdmin = currentUser.role === 'admin';
+
+            navDash.classList.toggle('hidden', !isStaff);
+            mobDash.classList.toggle('hidden', !isStaff);
+            btnAddCat.classList.toggle('hidden', !isStaff);
+            btnAddCat.classList.toggle('flex', isStaff);
+            btnAddSup.classList.toggle('hidden', !isAdmin);
+            btnAddSup.classList.toggle('flex', isAdmin);
+
+            renderAll();
+        }
+
+        // ==================== NAVIGASI SPA ====================
+        function switchView(viewName) {
+            if (viewName === 'dashboard' && (!currentUser || currentUser.role === 'pembeli')) {
+                showToast('Akses Dashboard khusus untuk peran Pemasok atau Admin.', true);
+                return;
+            }
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('data-nav') === viewName);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderAll();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // ==================== RENDER KATALOG ====================
+        function setCategory(cat) {
+            selectedCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isActive = btn.textContent.trim() === cat;
+                btn.className = isActive
+                    ? 'cat-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest text-cream'
+                    : 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-creamDark text-forest hover:bg-mintSoft';
+            });
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const isStaff = currentUser && (currentUser.role === 'pemasok' || currentUser.role === 'admin');
+
+            const filtered = products.filter(p => {
+                const matchCat = selectedCategory === 'Semua' || p.category === selectedCategory;
+                const matchQuery = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.supplier.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500 bg-white rounded-3xl border border-forest/10">Tidak ada bahan baku yang cocok dengan pencarian Anda.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="card-belata rounded-3xl overflow-hidden flex flex-col group">
+                    <div class="relative h-52 overflow-hidden cursor-pointer bg-creamDark" onclick="openDetailModal('${p.id}')">
+                        <img src="${p.image}" onerror="this.src='https://placehold.co/600x400/2D6A4F/FDFBF7?text=${encodeURIComponent(p.name)}'"
+                             alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-forest/85 text-gold text-[11px] font-semibold backdrop-blur-sm">${p.category}</span>
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full ${p.stock <= 10 ? 'bg-red-600 text-white' : 'bg-cream/95 text-forest'} text-[11px] font-bold shadow">
+                            Stok: ${p.stock} ${p.unit}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div class="cursor-pointer" onclick="openDetailModal('${p.id}')">
+                            <div class="text-[11px] text-sage font-semibold mb-1"><i class="fa-solid fa-store mr-1"></i> ${p.supplier}</div>
+                            <h3 class="font-serif text-lg font-bold text-forest leading-snug group-hover:text-sage transition">${p.name}</h3>
+                            <p class="text-xs text-gray-600 mt-1.5 line-clamp-2 leading-relaxed">${p.desc}</p>
+                        </div>
+                        <div class="pt-3 border-t border-forest/10 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[10px] text-gray-500 uppercase">Harga / ${p.unit}</div>
+                                <div class="text-lg font-bold text-forest">${formatRp(p.price)}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="quickOrder('${p.id}')" class="btn-gold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1">
+                                    <i class="fa-solid fa-cart-plus"></i> Pesan
+                                </button>
+                                ${isStaff ? `
+                                    <button onclick="openProductModal('${p.id}')" title="Edit" class="p-2 rounded-xl bg-mintSoft text-forest hover:bg-sage hover:text-cream transition"><i class="fa-solid fa-pen text-xs"></i></button>
+                                    <button onclick="deleteProduct('${p.id}')" title="Hapus" class="p-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition"><i class="fa-solid fa-trash text-xs"></i></button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openDetailModal(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('detailImg').src = p.image;
+            document.getElementById('detailCategory').textContent = p.category;
+            document.getElementById('detailName').textContent = p.name;
+            document.getElementById('detailSupplier').innerHTML = `<i class="fa-solid fa-store mr-1"></i> Pemasok: ${p.supplier}`;
+            document.getElementById('detailPrice').textContent = `${formatRp(p.price)} / ${p.unit}`;
+            document.getElementById('detailStock').textContent = `Sisa stok tersedia: ${p.stock} ${p.unit}`;
+            document.getElementById('detailDesc').textContent = p.desc;
+            document.getElementById('detailOrderBtn').onclick = () => {
+                closeModal('detailModal');
+                quickOrder(p.id);
+            };
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function quickOrder(id) {
+            switchView('pemesanan');
+            document.getElementById('orderProduct').value = id;
+            updateOrderPreview();
+        }
+
+        // ==================== CRUD PRODUK & UPLOAD FOTO ====================
+        function openProductModal(id = null) {
+            uploadedImageBase64 = '';
+            document.getElementById('productForm').reset();
+            document.getElementById('prodId').value = '';
+            document.getElementById('prodImgPreview').src = 'https://placehold.co/200x150/2D6A4F/FDFBF7?text=Preview+Foto';
+            document.getElementById('productModalTitle').textContent = id ? 'Edit Bahan Baku' : 'Tambah Bahan Baku';
+
+            if (id) {
+                const p = products.find(x => x.id === id);
+                if (p) {
+                    document.getElementById('prodId').value = p.id;
+                    document.getElementById('prodName').value = p.name;
+                    document.getElementById('prodCategory').value = p.category;
+                    document.getElementById('prodPrice').value = p.price;
+                    document.getElementById('prodStock').value = p.stock;
+                    document.getElementById('prodUnit').value = p.unit;
+                    document.getElementById('prodSupplier').value = p.supplier;
+                    document.getElementById('prodDesc').value = p.desc;
+                    document.getElementById('prodImgPreview').src = p.image;
+                    if (!p.image.startsWith('data:')) {
+                        document.getElementById('prodImageUrl').value = p.image;
+                    } else {
+                        uploadedImageBase64 = p.image;
+                    }
+                }
+            } else if (currentUser && currentUser.role === 'pemasok') {
+                document.getElementById('prodSupplier').value = currentUser.name;
+            }
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedImageBase64 = e.target.result;
+                document.getElementById('prodImgPreview').src = uploadedImageBase64;
+                document.getElementById('prodImageUrl').value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewImageUrl(url) {
+            if (url) {
+                uploadedImageBase64 = '';
+                document.getElementById('prodImgPreview').src = url;
+            }
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('prodId').value;
+            const urlVal = document.getElementById('prodImageUrl').value.trim();
+            const finalImg = uploadedImageBase64 || urlVal || 'https://placehold.co/600x400/2D6A4F/FDFBF7?text=Belata+Market';
+
+            const data = {
+                id: id || 'p' + Date.now(),
+                name: document.getElementById('prodName').value.trim(),
+                category: document.getElementById('prodCategory').value,
+                price: Number(document.getElementById('prodPrice').value),
+                stock: Number(document.getElementById('prodStock').value),
+                unit: document.getElementById('prodUnit').value.trim(),
+                supplier: document.getElementById('prodSupplier').value.trim(),
+                desc: document.getElementById('prodDesc').value.trim(),
+                image: finalImg
+            };
+
+            if (id) {
+                const idx = products.findIndex(x => x.id === id);
+                if (idx !== -1) products[idx] = data;
+                showToast('Data produk berhasil diperbarui.');
+            } else {
+                products.unshift(data);
+                showToast('Produk baru berhasil ditambahkan ke katalog.');
+            }
+            persistData();
+            closeModal('productModal');
+            renderAll();
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(x => x.id !== id);
+            persistData();
+            renderAll();
+            showToast('Produk telah dihapus dari katalog.');
+        }
+
+        // ==================== CRUD PEMASOK ====================
+        function renderSuppliers() {
+            const grid = document.getElementById('supplierGrid');
+            const isAdmin = currentUser && currentUser.role === 'admin';
+            grid.innerHTML = suppliers.map(s => `
+                <div class="card-belata rounded-3xl p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-11 h-11 rounded-2xl bg-mintSoft text-forest flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-truck-field"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-green-50 text-sage text-[11px] font-bold border border-sage/20">Aktif</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-forest">${s.name}</h3>
+                        <p class="text-xs text-sage font-medium mt-1">${s.type}</p>
+                        <div class="mt-3 space-y-1.5 text-xs text-gray-600">
+                            <div><i class="fa-solid fa-location-dot text-gold w-4"></i> ${s.address}</div>
+                            <div><i class="fa-brands fa-whatsapp text-sage w-4"></i> ${s.wa}</div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-forest/10 flex items-center justify-between gap-2">
+                        <a href="https://wa.me/${s.wa.replace(/^0/, '62')}" target="_blank" class="text-xs font-semibold text-forest hover:text-sage flex items-center gap-1">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Hubungi WA
+                        </a>
+                        ${isAdmin ? `
+                            <div class="flex gap-1.5">
+                                <button onclick="openSupplierModal('${s.id}')" class="p-2 rounded-xl bg-mintSoft text-forest hover:bg-sage hover:text-cream"><i class="fa-solid fa-pen text-xs"></i></button>
+                                <button onclick="deleteSupplier('${s.id}')" class="p-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white"><i class="fa-solid fa-trash text-xs"></i></button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openSupplierModal(id = null) {
+            document.getElementById('supplierForm').reset();
+            document.getElementById('supId').value = '';
+            document.getElementById('supplierModalTitle').textContent = id ? 'Edit Pemasok' : 'Tambah Mitra Pemasok';
+            if (id) {
+                const s = suppliers.find(x => x.id === id);
+                if (s) {
+                    document.getElementById('supId').value = s.id;
+                    document.getElementById('supName').value = s.name;
+                    document.getElementById('supType').value = s.type;
+                    document.getElementById('supWa').value = s.wa;
+                    document.getElementById('supAddress').value = s.address;
+                }
+            }
+            document.getElementById('supplierModal').classList.remove('hidden');
+        }
+
+        function saveSupplier(e) {
+            e.preventDefault();
+            const id = document.getElementById('supId').value;
+            const data = {
+                id: id || 's' + Date.now(),
+                name: document.getElementById('supName').value.trim(),
+                type: document.getElementById('supType').value.trim(),
+                wa: document.getElementById('supWa').value.trim(),
+                address: document.getElementById('supAddress').value.trim(),
+                active: true
+            };
+            if (id) {
+                const idx = suppliers.findIndex(x => x.id === id);
+                if (idx !== -1) suppliers[idx] = data;
+                showToast('Data pemasok berhasil diperbarui.');
+            } else {
+                suppliers.unshift(data);
+                showToast('Mitra pemasok baru ditambahkan.');
+            }
+            persistData();
+            closeModal('supplierModal');
+            renderSuppliers();
+        }
+
+        function deleteSupplier(id) {
+            suppliers = suppliers.filter(x => x.id !== id);
+            persistData();
+            renderSuppliers();
+            showToast('Data pemasok telah dihapus.');
+        }
+
+        // ==================== PEMESANAN & STATUS ====================
+        function populateOrderDropdown() {
+            const sel = document.getElementById('orderProduct');
+            const prev = sel.value;
+            sel.innerHTML = products.map(p => `<option value="${p.id}">${p.name} — ${formatRp(p.price)}/${p.unit} (Stok: ${p.stock})</option>`).join('');
+            if (prev && products.some(p => p.id === prev)) sel.value = prev;
+            updateOrderPreview();
+        }
+
+        function updateOrderPreview() {
+            const id = document.getElementById('orderProduct').value;
+            const qty = Math.max(1, Number(document.getElementById('orderQty').value || 1));
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('orderUnitPrice').textContent = `${formatRp(p.price)} / ${p.unit}`;
+            document.getElementById('orderStockAvail').textContent = `${p.stock} ${p.unit}`;
+            document.getElementById('orderTotalPrice').textContent = formatRp(p.price * qty);
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const prodId = document.getElementById('orderProduct').value;
+            const qty = Number(document.getElementById('orderQty').value);
+            const p = products.find(x => x.id === prodId);
+
+            if (!p) return;
+            if (qty <= 0 || qty > p.stock) {
+                showToast(`Jumlah melebihi sisa stok tersedia (${p.stock} ${p.unit}).`, true);
+                return;
+            }
+
+            p.stock -= qty;
+            const now = new Date();
+            const newOrder = {
+                ref: 'BLT-' + now.getFullYear() + '-' + String(Math.floor(100 + Math.random() * 900)),
+                productId: p.id,
+                productName: p.name,
+                qty: qty,
+                unitPrice: p.price,
+                total: p.price * qty,
+                customerName: document.getElementById('orderCustomerName').value.trim(),
+                email: document.getElementById('orderEmail').value.trim(),
+                wa: document.getElementById('orderWa').value.trim(),
+                notes: document.getElementById('orderNotes').value.trim(),
+                status: 'Menunggu Konfirmasi',
+                date: now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            };
+
+            orders.unshift(newOrder);
+            persistData();
+            document.getElementById('orderNotes').value = '';
+            document.getElementById('orderQty').value = 1;
+            renderAll();
+            showToast(`Pesanan ${newOrder.ref} berhasil dikirim!`);
+        }
+
+        function updateOrderStatus(ref, newStatus) {
+            const ord = orders.find(x => x.ref === ref);
+            if (!ord) return;
+            ord.status = newStatus;
+            persistData();
+            renderAll();
+            showToast(`Status pesanan ${ref} diubah menjadi: ${newStatus}`);
+        }
+
+        function getStatusColor(status) {
+            if (status === 'Menunggu Konfirmasi') return 'bg-yellow-50 text-yellow-800 border-yellow-200';
+            if (status === 'Diproses') return 'bg-blue-50 text-blue-800 border-blue-200';
+            if (status === 'Siap Diambil') return 'bg-gold/25 text-forest border-gold/50';
+            return 'bg-mintSoft text-forest border-sage/30';
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('orderListContainer');
+            document.getElementById('orderCountBadge').textContent = `${orders.length} Pesanan`;
+            const isStaff = currentUser && (currentUser.role === 'pemasok' || currentUser.role === 'admin');
+
+            if (orders.length === 0) {
+                container.innerHTML = `<div class="card-belata rounded-3xl p-8 text-center text-gray-500 text-sm">Belum ada pesanan masuk.</div>`;
+                return;
+            }
+
+            container.innerHTML = orders.map(o => `
+                <div class="card-belata rounded-2xl p-5 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-forest/10 pb-2">
+                        <div>
+                            <span class="font-bold text-forest text-sm">${o.ref}</span>
+                            <span class="text-xs text-gray-400 ml-2">${o.date}</span>
+                        </div>
+                        <span class="text-[11px] font-bold px-3 py-1 rounded-full border ${getStatusColor(o.status)}">${o.status}</span>
+                    </div>
+                    <div class="flex justify-between items-start gap-4 text-sm">
+                        <div>
+                            <div class="font-bold text-forest">${o.productName}</div>
+                            <div class="text-xs text-gray-600 mt-0.5">Pemesan: ${o.customerName} (${o.wa})</div>
+                            ${o.notes ? `<div class="text-xs italic text-sage mt-1">"${o.notes}"</div>` : ''}
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="font-bold text-forest">${formatRp(o.total)}</div>
+                            <div class="text-xs text-gray-500">Jumlah: ${o.qty}</div>
+                        </div>
+                    </div>
+                    ${isStaff ? `
+                        <div class="pt-2 border-t border-forest/10 flex flex-wrap items-center justify-end gap-2">
+                            <span class="text-[11px] text-gray-500 mr-auto">Perbarui Status:</span>
+                            <select onchange="updateOrderStatus('${o.ref}', this.value)" class="text-xs px-3 py-1.5 rounded-lg border border-forest/20 bg-cream focus:outline-none">
+                                <option ${o.status === 'Menunggu Konfirmasi' ? 'selected' : ''}>Menunggu Konfirmasi</option>
+                                <option ${o.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                                <option ${o.status === 'Siap Diambil' ? 'selected' : ''}>Siap Diambil</option>
+                                <option ${o.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                            </select>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        // ==================== DASHBOARD PEMASOK & ADMIN ====================
+        function renderDashboard() {
+            document.getElementById('statTotalProducts').textContent = products.length;
+            document.getElementById('statTotalOrders').textContent = orders.length;
+            document.getElementById('statLowStock').textContent = products.filter(p => p.stock <= 10).length;
+
+            const prodTable = document.getElementById('dashboardProductTable');
+            prodTable.innerHTML = products.map(p => `
+                <tr class="hover:bg-cream/60 transition">
+                    <td class="px-6 py-3 flex items-center gap-3">
+                        <img src="${p.image}" onerror="this.src='https://placehold.co/80x80/2D6A4F/FDFBF7?text=IMG'" class="w-11 h-11 rounded-xl object-cover shrink-0">
+                        <div>
+                            <div class="font-bold text-forest">${p.name}</div>
+                            <div class="text-xs text-gray-500">${p.supplier}</div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-3 text-xs text-gray-600">${p.category}</td>
+                    <td class="px-6 py-3 font-semibold text-forest">${formatRp(p.price)} / ${p.unit}</td>
+                    <td class="px-6 py-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${p.stock <= 10 ? 'bg-red-50 text-red-600' : 'bg-mintSoft text-forest'}">${p.stock} ${p.unit}</span>
+                    </td>
+                    <td class="px-6 py-3 text-right space-x-1 whitespace-nowrap">
+                        <button onclick="openProductModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-mintSoft text-forest hover:bg-sage hover:text-cream text-xs font-semibold">Edit</button>
+                        <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-xs font-semibold">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            const ordTable = document.getElementById('dashboardOrderTable');
+            ordTable.innerHTML = orders.map(o => `
+                <tr class="hover:bg-cream/60 transition">
+                    <td class="px-6 py-3 font-bold text-forest text-xs">${o.ref}</td>
+                    <td class="px-6 py-3 text-xs">
+                        <div class="font-semibold text-forest">${o.customerName}</div>
+                        <div class="text-gray-500">${o.wa}</div>
+                    </td>
+                    <td class="px-6 py-3 text-xs">
+                        <div class="font-semibold text-forest">${o.productName}</div>
+                        <div class="text-gray-500">${o.qty}x • ${formatRp(o.total)}</div>
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${getStatusColor(o.status)}">${o.status}</span>
+                    </td>
+                    <td class="px-6 py-3 text-right">
+                        <select onchange="updateOrderStatus('${o.ref}', this.value)" class="text-xs px-2.5 py-1.5 rounded-lg border border-forest/20 bg-white">
+                            <option ${o.status === 'Menunggu Konfirmasi' ? 'selected' : ''}>Menunggu Konfirmasi</option>
+                            <option ${o.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                            <option ${o.status === 'Siap Diambil' ? 'selected' : ''}>Siap Diambil</option>
+                            <option ${o.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAll() {
+            renderCatalog();
+            renderSuppliers();
+            populateOrderDropdown();
+            renderOrders();
+            renderDashboard();
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            if (!currentUser) {
+                openLoginModal(false);
+            } else {
+                applyUserRoleUI();
+                document.getElementById('orderCustomerName').value = currentUser.name;
+                document.getElementById('orderEmail').value = currentUser.email;
+                document.getElementById('orderWa').value = currentUser.wa;
+            }
+            renderAll();
+        };
+    </script>
+</body>
+</html>
